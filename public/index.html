@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>视觉提示词生成</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <button id="newChat" class="btn-primary">＋ 新对话</button>
+    <div class="side-label">历史对话</div>
+    <div id="history"></div>
+    <div class="side-bottom">
+      <button id="navFav" class="side-nav">★ 收藏</button>
+      <button id="navLogic" class="side-nav">⚙ 底层逻辑</button>
+    </div>
+  </aside>
+  <main id="main">
+    <section id="viewChat"></section>
+    <section id="viewFav" class="hidden"></section>
+    <section id="viewLogic" class="hidden"></section>
+    <div id="composerWrap">
+      <div id="attachPreview"></div>
+      <textarea id="composer" rows="2" placeholder="想要什么画面？点加号可添加图片或文档…"></textarea>
+      <div id="toolbar">
+        <button id="addBtn" class="icon-btn" title="添加图片或文档">＋</button>
+        <input type="file" id="fileInput" hidden multiple accept="image/*,.txt,.md,.csv,.json">
+        <div class="kind-wrap">
+          <button id="kindBtn">✦ 自动判断 ▾</button>
+          <div id="kindMenu" class="menu hidden">
+            <button data-kind="auto">自动判断</button>
+            <button data-kind="image">图片</button>
+            <button data-kind="video">视频</button>
+            <button data-kind="reverse">反推</button>
+          </div>
+        </div>
+        <span id="genStatus"></span>
+        <button id="sendBtn" class="send-btn" title="发送">↑</button>
+      </div>
+    </div>
+  </main>
+</div>
+<div id="modal" class="hidden"></div>
+<div id="toast" class="hidden"></div>
+<script src="app.js"></script>
+</body>
+</html>
