@@ -19,6 +19,8 @@ function loadEnv() {
 }
 loadEnv();
 const PORT = Number(process.env.PORT || 3000);
+// 默认只监听本机：接口无登录验证，绑到局域网会让同网段的人能读对话/收藏并消耗你的 API 额度。确需局域网访问时在 .env 里设 HOST=0.0.0.0，并自行承担风险。
+const HOST = process.env.HOST || '127.0.0.1';
 const API_BASE = (process.env.LLM_API_BASE || 'https://maas-api.antdigital.com/v1').replace(/\/$/, '');
 const API_KEY = process.env.LLM_API_KEY || '';
 const MODEL = process.env.LLM_MODEL || '';
@@ -193,7 +195,7 @@ const server = http.createServer(async (req, res) => {
   }
 });
 
-server.listen(PORT, () => {
+server.listen(PORT, HOST, () => {
   console.log(`视觉提示词生成已启动：http://localhost:${PORT}`);
   if (!API_KEY || !MODEL) console.log('提示：尚未配置 API Key，复制 .env.example 为 .env 并填入后重启。');
 });
